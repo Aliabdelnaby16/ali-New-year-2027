@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d20">
+    <title>عام جديد سعيد | من علي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="wrap">
+    <section class="panel">
+
+        <div class="eyebrow">✦ حكاية سنة جديدة ✦</div>
+
+        <!-- العداد -->
+        <div class="timer-wrap">
+            <div class="timer-title" id="timerTitle">
+                ⏳ المتبقي على بداية 2027
+            </div>
+
+            <div class="timer">
+                <div class="time-box">
+                    <div class="time-number" id="days">00</div>
+                    <div class="time-label" id="daysLabel">يوم</div>
+                </div>
+
+                <div class="time-box">
+                    <div class="time-number" id="hours">00</div>
+                    <div class="time-label">ساعة</div>
+                </div>
+
+                <div class="time-box">
+                    <div class="time-number" id="minutes">00</div>
+                    <div class="time-label">دقيقة</div>
+                </div>
+
+                <div class="time-box">
+                    <div class="time-number" id="seconds">00</div>
+                    <div class="time-label">ثانية</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة إدخال الاسم -->
+        <div id="entry">
+
+            <h1>
+                سنة جديدة…
+                <br>
+                <span>وبداية أجمل</span>
+            </h1>
+
+            <p class="intro">
+                كل سنة وإنت طيب!
+                اكتب اسمك واكتشف رسالة تهنئة
+                وحكمة تبدأ بيها عامك الجديد.
+            </p>
+
+            <form class="field" id="nameForm">
+
+                <input
+                    id="visitorName"
+                    maxlength="35"
+                    placeholder="اكتب اسمك هنا..."
+                    required
+                >
+
+                <button type="submit">
+                    افتح تهنئتك ✨
+                </button>
+
+            </form>
+
+            <div class="hint">
+                رسالة بسيطة من علي، مخصوصة ليك ❤️
+            </div>
+
+        </div>
+
+        <!-- شاشة التهنئة -->
+        <div id="result">
+
+            <div class="eyebrow">
+                ✦ رسالة خاصة ليك ✦
+            </div>
+
+            <div class="greeting" id="hello"></div>
+
+            <p class="message">
+                مع بداية سنة جديدة، بتمنالك أيام مليانة
+                راحة ونجاح وفرص حلوة.
+                يا رب تكون سنة تحقق فيها اللي بتتمناه،
+                وتلاقي في كل يوم سبب جديد للتفاؤل.
+            </p>
+
+            <div class="divider"></div>
+
+            <div class="quote-card">
+
+                <div class="quote-label">
+                    حكمة تبدأ بيها سنتك
+                </div>
+
+                <p id="quote"></p>
+
+            </div>
+
+            <div class="message">
+                خلي الأمل صاحبك، وخطوتك الجاية أقرب لحلمك.
+                كل سنة وإنت بخير وسعادة.
+            </div>
+
+            <div class="signature">
+                بكل المحبة، علي ❤️
+            </div>
+
+            <div class="actions">
+
+                <button id="shareBtn">
+                    شارك تهنئتك
+                </button>
+
+                <button class="secondary" id="backBtn">
+                    جرّب اسم تاني
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+            © علي — أهلاً بعام 2027
+        </div>
+
+    </section>
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

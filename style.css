@@ -1,0 +1,359 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+:root {
+    --gold: #f6d58b;
+    --muted: #b9bfd5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Cairo", Tahoma, sans-serif;
+    color: white;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            #26345d 0%,
+            #111a35 38%,
+            #080c1d 78%
+        );
+
+    overflow-x: hidden;
+}
+
+/* النجوم */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+
+    box-shadow:
+        8vw 12vh white,
+        19vw 32vh white,
+        31vw 8vh white,
+        43vw 24vh white,
+        57vw 9vh white,
+        69vw 30vh white,
+        82vw 13vh white,
+        93vw 38vh white,
+        12vw 72vh white,
+        28vw 88vh white,
+        48vw 68vh white,
+        64vw 82vh white,
+        78vw 66vh white,
+        91vw 87vh white;
+
+    opacity: .65;
+    animation: twinkle 3s infinite alternate;
+    pointer-events: none;
+}
+
+body::after {
+    transform: translate(30px, 40px) scale(.6);
+    animation-delay: 1.5s;
+}
+
+@keyframes twinkle {
+    to {
+        opacity: .15;
+        transform: scale(.6);
+    }
+}
+
+/* الحاوية */
+
+.wrap {
+    width: min(720px, 92%);
+    margin: auto;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px 0;
+    position: relative;
+    z-index: 1;
+}
+
+/* الكارت الرئيسي */
+
+.panel {
+    width: 100%;
+    text-align: center;
+
+    padding: clamp(25px, 6vw, 54px);
+
+    border: 1px solid #ffffff26;
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff12,
+            #ffffff06
+        );
+
+    box-shadow: 0 25px 90px #0007;
+    backdrop-filter: blur(12px);
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: clamp(32px, 7vw, 55px);
+    line-height: 1.35;
+    margin: 12px 0;
+}
+
+h1 span {
+    color: var(--gold);
+}
+
+.intro {
+    color: var(--muted);
+    line-height: 2;
+    margin: 0 auto 28px;
+    max-width: 520px;
+}
+
+/* حقل الاسم */
+
+.field {
+    display: flex;
+    gap: 10px;
+    max-width: 480px;
+    margin: auto;
+}
+
+input {
+    min-width: 0;
+    flex: 1;
+
+    padding: 15px 17px;
+
+    border-radius: 13px;
+    border: 1px solid #ffffff35;
+
+    background: #080e23;
+    color: white;
+
+    font: inherit;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--gold);
+}
+
+/* الأزرار */
+
+button {
+    border: 0;
+    border-radius: 13px;
+
+    padding: 13px 22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8dfaa,
+            #c99a4a
+        );
+
+    color: #182039;
+
+    font: 700 16px "Cairo", sans-serif;
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.07);
+}
+
+.hint {
+    font-size: 12px;
+    color: #929bb7;
+    margin-top: 13px;
+}
+
+/* العداد */
+
+.timer-wrap {
+    margin: 22px auto 26px;
+    max-width: 500px;
+
+    padding: 16px 12px;
+
+    border: 1px solid #f6d58b44;
+    border-radius: 18px;
+
+    background: #080e2399;
+}
+
+.timer-title {
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.timer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    direction: ltr;
+}
+
+.time-box {
+    padding: 10px 4px;
+    border-radius: 12px;
+
+    background: #ffffff0d;
+    border: 1px solid #ffffff12;
+}
+
+.time-number {
+    font-size: clamp(20px, 5vw, 30px);
+    font-weight: 800;
+    color: white;
+    font-variant-numeric: tabular-nums;
+}
+
+.time-label {
+    font-size: 10px;
+    color: #aeb7d0;
+}
+
+/* شاشة التهنئة */
+
+#result {
+    display: none;
+    animation: appear .8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.greeting {
+    font-size: clamp(22px, 5vw, 32px);
+    font-weight: 800;
+    color: var(--gold);
+    margin: 12px 0;
+}
+
+.message {
+    color: #e3e7f4;
+    line-height: 2.1;
+}
+
+.divider {
+    width: 75px;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--gold),
+            transparent
+        );
+
+    margin: 25px auto;
+}
+
+/* الحكمة */
+
+.quote-card {
+    margin: 25px 0 20px;
+    padding: 23px 20px;
+
+    border-radius: 18px;
+
+    background: #f6d58b12;
+    border: 1px solid #f6d58b55;
+}
+
+.quote-label {
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+#quote {
+    font-size: clamp(18px, 4vw, 23px);
+    line-height: 2;
+    font-weight: 700;
+    margin: 10px 0 0;
+}
+
+.signature {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 23px;
+}
+
+.secondary {
+    background: #ffffff12;
+    color: white;
+    border: 1px solid #ffffff35;
+}
+
+.footer {
+    margin-top: 28px;
+    color: #7883a5;
+    font-size: 12px;
+}
+
+/* الموبايل */
+
+@media (max-width: 520px) {
+
+    .field {
+        flex-direction: column;
+    }
+
+    .field button {
+        width: 100%;
+    }
+
+    .panel {
+        border-radius: 22px;
+    }
+}
